@@ -140,6 +140,27 @@ footer .logo { color: var(--blush); }
 
 .todo { background: var(--cream); color: var(--plum); border: 2px dashed var(--clay); padding: 1px 6px; border-radius: 6px; font-size: .85em; font-weight: 600; }
 
+/* Village-style words: always a different color from the surrounding text */
+.selsko { color: var(--clay); text-decoration: underline wavy var(--clay); text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-skip-ink: none; }
+.hero .selsko, .family .selsko, footer .selsko, .btn-dark .selsko { color: var(--sage); text-decoration-color: var(--sage); }
+.eyebrow .selsko { text-underline-offset: 4px; }
+.about .eyebrow, .contact-info .eyebrow { color: var(--plum); }
+
+/* Shevitsa (Bulgarian embroidery) decorations */
+.hero, .family, #kontakti { position: relative; overflow: hidden; }
+.hero .wrap, .family .wrap, #kontakti .wrap { position: relative; z-index: 1; }
+.float-shevitsa { position: absolute; pointer-events: none; animation: shevitsa-float 9s ease-in-out infinite; }
+.fs-hero-1 { width: 120px; top: 28px; right: 4%; }
+.fs-hero-2 { width: 64px; bottom: 110px; left: 52%; animation-delay: -3s; animation-duration: 11s; }
+.fs-family { width: 96px; top: 40px; right: 6%; animation-delay: -5s; }
+.fs-contact { width: 84px; bottom: 36px; left: 3%; animation-delay: -2s; animation-duration: 10s; }
+@keyframes shevitsa-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(8deg); }
+}
+@media (prefers-reduced-motion: reduce) { .float-shevitsa { animation: none; } }
+.shevitsa-band { height: 24px; background: var(--plum) url("shevitsa-band.svg") repeat-x center / auto 18px; }
+
 /* Mobile */
 @media (max-width: 900px) {
   .nav-toggle { display: block; }
@@ -156,4 +177,7 @@ footer .logo { color: var(--blush); }
   section.block { padding: 64px 0; }
   .row { grid-template-columns: 1fr; }
   .price-list li { flex-direction: column; gap: 2px; }
+  .fs-hero-1 { width: 72px; top: 16px; right: 16px; }
+  .fs-hero-2, .fs-contact { display: none; }
+  .fs-family { width: 64px; top: 20px; }
 }
