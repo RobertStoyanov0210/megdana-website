@@ -160,7 +160,7 @@ footer .logo { color: var(--blush); }
 }
 @media (prefers-reduced-motion: reduce) { .float-shevitsa { animation: none; } }
 /* Village house line illustration */
-.village-house { width: 100%; max-width: 340px; height: auto; margin-top: 28px; }
+.village-house { width: 100%; max-width: 480px; height: auto; margin-top: 28px; }
 .shevitsa-band { height: 24px; background: var(--plum) url("shevitsa-band.svg") repeat-x center / auto 18px; }
 
 /* Mobile */
