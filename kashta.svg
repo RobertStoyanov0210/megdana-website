@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 230" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Chimney smoke -->
+  <path d="M199 26c-6-6 6-10 0-16s6-10 0-14" stroke="#c76b4a" stroke-width="3"/>
+  <g stroke="#540a42" stroke-width="3">
+    <!-- Ground -->
+    <path d="M8 206h324"/>
+    <!-- Hip roof with wide eaves and tile rows -->
+    <path d="M34 96 96 48h148l62 48z"/>
+    <path d="M62 80h216M80 64h180" stroke-width="2"/>
+    <!-- Chimney -->
+    <path d="M192 48V30h16v18M188 30h24"/>
+    <!-- Upper floor (overhanging) -->
+    <path d="M52 96v50h236V96"/>
+    <!-- Upper windows with cross bars -->
+    <path d="M70 108h26v26H70zM83 108v26M70 121h26"/>
+    <path d="M112 108h26v26h-26zM125 108v26M112 121h26"/>
+    <!-- Open veranda (chardak): posts and railing -->
+    <path d="M160 96v50M196 96v50M232 96v50M268 96v50"/>
+    <path d="M160 128h128M160 138h128" stroke-width="2"/>
+    <path d="M172 128v10M184 128v10M208 128v10M220 128v10M244 128v10M256 128v10" stroke-width="2"/>
+    <!-- Corbels under the overhang -->
+    <path d="M78 146l8 10M122 146l8 10M210 146l-8 10M254 146l-8 10" stroke-width="2"/>
+    <!-- Stone ground floor -->
+    <path d="M72 146v60M268 146v60"/>
+    <path d="M154 206v-34a16 16 0 0 1 32 0v34"/>
+    <path d="M96 166h22v20H96zM222 166h22v20h-22z"/>
+    <path d="M82 196q6-4 12 0M128 160q6-4 12 0M200 196q6-4 12 0M250 158q6-4 12 0M130 192q5-3 10 0" stroke-width="2"/>
+    <!-- Wooden fence with gate -->
+    <path d="M290 206v-30l4-6 4 6v30M306 206v-30l4-6 4 6v30M322 206v-30l4-6 4 6v30M286 186h48" stroke-width="2"/>
+    <!-- Tree -->
+    <path d="M26 206v-42"/>
+    <path d="M26 166c-16 0-22-14-14-24-6-12 6-24 16-18 8-10 24-4 22 8 10 6 6 24-8 24-4 6-10 10-16 10z" stroke-width="2"/>
+  </g>
+</svg>

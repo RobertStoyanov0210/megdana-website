@@ -153,12 +153,14 @@ footer .logo { color: var(--blush); }
 .fs-hero-1 { width: 120px; top: 28px; right: 4%; }
 .fs-hero-2 { width: 64px; bottom: 110px; left: 52%; animation-delay: -3s; animation-duration: 11s; }
 .fs-family { width: 96px; top: 40px; right: 6%; animation-delay: -5s; }
-.fs-contact { width: 84px; bottom: 36px; left: 3%; animation-delay: -2s; animation-duration: 10s; }
+.fs-contact { width: 84px; top: 40px; right: 2%; animation-delay: -2s; animation-duration: 10s; }
 @keyframes shevitsa-float {
   0%, 100% { transform: translateY(0) rotate(0deg); }
   50% { transform: translateY(-14px) rotate(8deg); }
 }
 @media (prefers-reduced-motion: reduce) { .float-shevitsa { animation: none; } }
+/* Village house line illustration */
+.village-house { width: 100%; max-width: 340px; height: auto; margin-top: 28px; }
 .shevitsa-band { height: 24px; background: var(--plum) url("shevitsa-band.svg") repeat-x center / auto 18px; }
 
 /* Mobile */
