@@ -16,5 +16,5 @@
 
 ## Преди публикуване
 - Махни `noindex` от `index.html` и `Disallow: /` от `robots.txt`
-- Официален имейл в `script.js` (`CONTACT_EMAIL`) и контакти в `index.html`
+- Официален телефон в `index.html` и PHP скрипт за формата (сега е mailto)
 - Реални снимки, видеа и окончателни цени (виж местата с `TODO`)

@@ -21,8 +21,8 @@ document.querySelectorAll('.tab').forEach(tab => {
 });
 
 // Inquiry form: in the draft it opens the email client with a prefilled message.
-// TODO: replace with the official business email (or a PHP mail script on Hostline).
-const CONTACT_EMAIL = 'hello@megdana.bg';
+// TODO: send through a PHP mail script on Hostline instead of mailto.
+const CONTACT_EMAIL = 'yotova.stephanie@gmail.com';
 document.getElementById('contact-form')?.addEventListener('submit', e => {
   e.preventDefault();
   const f = new FormData(e.target);
