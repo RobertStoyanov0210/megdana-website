@@ -78,7 +78,7 @@ h2 { font-size: clamp(28px, 3.8vw, 42px); margin-bottom: 14px; }
 
 /* About */
 .about { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
-.photo-ph { aspect-ratio: 4 / 5; border-radius: var(--radius); background: var(--plum); color: var(--blush); display: grid; place-items: center; text-align: center; padding: 24px; font-weight: 600; }
+.about-photo { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); background: var(--plum); }
 .about p { margin-bottom: 14px; }
 .check { list-style: none; display: grid; gap: 10px; margin-top: 18px; }
 .check li::before { content: '✓'; color: var(--clay); font-weight: 800; margin-right: 10px; }
