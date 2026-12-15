@@ -1,4 +1,4 @@
-// Мобилно меню
+// Mobile menu
 const toggle = document.querySelector('.nav-toggle');
 const nav = document.querySelector('.nav');
 toggle?.addEventListener('click', () => {
@@ -10,7 +10,7 @@ nav?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
   toggle.setAttribute('aria-expanded', 'false');
 }));
 
-// Табове с цени
+// Pricing tabs
 document.querySelectorAll('.tab').forEach(tab => {
   tab.addEventListener('click', () => {
     document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', 'false'));
@@ -20,8 +20,8 @@ document.querySelectorAll('.tab').forEach(tab => {
   });
 });
 
-// Форма за запитване: в черновата отваря имейл клиента с попълнен текст.
-// TODO: смени имейла с официалния бизнес имейл (или с PHP скрипт на Hostline).
+// Inquiry form: in the draft it opens the email client with a prefilled message.
+// TODO: replace with the official business email (or a PHP mail script on Hostline).
 const CONTACT_EMAIL = 'hello@megdana.bg';
 document.getElementById('contact-form')?.addEventListener('submit', e => {
   e.preventDefault();

@@ -1,10 +1,10 @@
-/* Палитра на Мегдана: използват се САМО тези 5 цвята */
+/* Megdana palette: use ONLY these 5 colors */
 :root {
-  --plum: #540a42;   /* основен */
-  --blush: #fff2f5;  /* фон */
-  --sage: #a8b89a;   /* акцент */
-  --clay: #c76b4a;   /* акцент (калдъръм от логото) */
-  --cream: #f3e8d5;  /* втори фон */
+  --plum: #540a42;   /* primary */
+  --blush: #fff2f5;  /* background */
+  --sage: #a8b89a;   /* accent */
+  --clay: #c76b4a;   /* accent (cobblestones from the logo) */
+  --cream: #f3e8d5;  /* secondary background */
   --radius: 20px;
   --font: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --display: 'Unbounded', var(--font);
