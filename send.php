@@ -127,13 +127,13 @@ function sendConfirmation(string $name, string $business, string $email, string 
 
     $text = "Здравей, {$name}!\n\n"
           . "Щом четеш това писмо, значи и ние сме получили твоето. Хаберът ти стигна до мегдана и вече го четем.\n"
-          . "Ще ти отговорим лично, обикновено до 2 работни дни.\n\n"
+          . "Скоро ще ти пишем лично.\n\n"
           . "Ето какво ни написа:\n";
     foreach ($rows as $label => $value) {
         $text .= "{$label}: {$value}\n";
     }
     $text .= "Съобщение:\n{$safeMessage}\n\n"
-           . "Докато чакаш, виж какво снимаме у дома:\n";
+           . "А ако междувременно ти доскучае, пусни си някое наше видео в YouTube или в другите ни мрежи. Обещаваме, че е по-забавно от чакането на имейл:\n";
     foreach ($links as $label => $url) {
         $text .= "{$label}: {$url}\n";
     }
@@ -155,11 +155,11 @@ function sendConfirmation(string $name, string $business, string $email, string 
           . '<div style="background:#fff2f5;border-radius:0 0 16px 16px;padding:24px;line-height:1.6">'
           . '<p style="margin:0 0 12px;font-size:18px"><b>Здравей, ' . $e($name) . '!</b></p>'
           . '<p style="margin:0 0 12px">Щом четеш това писмо, значи и ние сме получили твоето. Хаберът ти стигна до мегдана и вече го четем.</p>'
-          . '<p style="margin:0 0 20px">Ще ти отговорим лично, обикновено до 2 работни дни.</p>'
+          . '<p style="margin:0 0 20px">Скоро ще ти пишем лично.</p>'
           . '<p style="margin:0 0 8px;font-weight:bold">Ето какво ни написа:</p>'
           . '<table style="border-collapse:collapse;margin-bottom:8px">' . $rowsHtml . '</table>'
           . '<div style="background:#f3e8d5;border-radius:12px;padding:12px 16px;margin-bottom:20px;white-space:pre-line">' . $e($safeMessage) . '</div>'
-          . '<p style="margin:0 0 8px">Докато чакаш, виж какво снимаме у дома:</p>'
+          . '<p style="margin:0 0 8px">А ако междувременно ти доскучае, пусни си някое наше видео в YouTube или в другите ни мрежи. Обещаваме, че е по-забавно от чакането на имейл:</p>'
           . '<p style="margin:0 0 20px">' . implode(' &nbsp;·&nbsp; ', $linksHtml) . '</p>'
           . '<p style="margin:0">Поздрави от мегдана,<br><b>Стеф и Роб</b><br>'
           . '<span style="color:#c76b4a">Мегдана · гр. Червен бряг<br>Стеф: +359 87 648 7807 · Роб: +359 87 625 0111</span></p>'
