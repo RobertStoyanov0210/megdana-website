@@ -91,11 +91,19 @@ h2 { font-size: clamp(28px, 3.8vw, 42px); margin-bottom: 14px; }
 .step p { font-size: 15px; }
 
 /* Portfolio */
-.portfolio { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-.work { background: var(--blush); border-radius: var(--radius); overflow: hidden; border: 2px solid var(--blush); }
-.work .thumb { aspect-ratio: 9 / 14; background: var(--plum); display: grid; place-items: center; color: var(--clay); font-size: 40px; }
-.work div { padding: 16px; }
-.work h3 { font-size: 16px; }
+.portfolio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.work { background: var(--blush); border-radius: var(--radius); overflow: hidden; border: 2px solid var(--blush); display: flex; flex-direction: column; }
+.work .thumb { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+/* Placeholder cover that links to the video when we have no still image */
+.thumb-play { background: var(--plum); color: var(--cream); display: grid !important; place-content: center; justify-items: center; gap: 8px; text-decoration: none; font-weight: 700; }
+.thumb-play svg { width: 56px; height: 56px; color: var(--clay); }
+.work-body { padding: 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.work-tag { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--clay); }
+.work h3 { font-size: 20px; }
+.work-stats { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
+.work-stats li { border-top: 2px solid var(--cream); padding-top: 8px; }
+.work-stats b { font-family: var(--display); color: var(--plum); font-size: 18px; margin-right: 4px; }
+.work .more { margin-top: auto; padding-top: 12px; font-weight: 800; color: var(--clay); text-decoration: none; }
 
 /* Family brand */
 .family { background: var(--plum); color: var(--blush); }
@@ -175,7 +183,7 @@ footer .logo { color: var(--blush); }
   .phones { max-width: 340px; margin: 0 auto; }
   .stats-grid { grid-template-columns: 1fr 1fr; }
   .cards, .steps, .price-grid { grid-template-columns: 1fr; }
-  .portfolio { grid-template-columns: 1fr 1fr; }
+  .portfolio { grid-template-columns: 1fr; }
   section.block { padding: 64px 0; }
   .row { grid-template-columns: 1fr; }
   .price-list li { flex-direction: column; gap: 2px; }
