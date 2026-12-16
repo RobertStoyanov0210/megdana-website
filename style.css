@@ -112,6 +112,13 @@ h2 { font-size: clamp(28px, 3.8vw, 42px); margin-bottom: 14px; }
 .compare > div { border: 2px solid var(--sage); border-radius: var(--radius); padding: 26px; }
 .compare h3 { color: var(--sage); margin-bottom: 12px; font-size: 20px; }
 .compare ul { list-style: none; display: grid; gap: 8px; }
+/* Top family reels: three vertical covers that link to Instagram */
+.reels-title { color: var(--sage); font-size: 20px; margin-bottom: 14px; }
+.family-reels { display: grid; grid-template-columns: repeat(3, minmax(0, 220px)); gap: 16px; margin-bottom: 32px; }
+.family-reels a { display: block; text-decoration: none; color: var(--blush); }
+.family-reels img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 14; object-fit: cover; border-radius: var(--radius); border: 2px solid var(--sage); }
+.family-reels span { display: block; margin-top: 8px; font-size: 15px; }
+.family-reels b { font-family: var(--display); color: var(--sage); }
 .socials { display: flex; flex-wrap: wrap; gap: 10px; }
 .socials a { padding: 10px 18px; border-radius: 999px; border: 2px solid var(--blush); text-decoration: none; font-weight: 700; }
 .socials a:hover { background: var(--clay); border-color: var(--clay); }
