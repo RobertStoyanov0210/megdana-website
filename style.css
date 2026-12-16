@@ -111,7 +111,7 @@ h2 { font-size: clamp(28px, 3.8vw, 42px); margin-bottom: 14px; }
 .compare ul { list-style: none; display: grid; gap: 8px; }
 /* Top family reels: three vertical covers that link to Instagram */
 .reels-title { color: var(--sage); font-size: 20px; margin-bottom: 14px; }
-.family-reels { display: grid; grid-template-columns: repeat(3, minmax(0, 220px)); gap: 16px; margin-bottom: 32px; }
+.family-reels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-bottom: 32px; }
 .family-reels a { display: block; text-decoration: none; color: var(--blush); }
 .family-reels img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 14; object-fit: cover; border-radius: var(--radius); border: 2px solid var(--sage); }
 .family-reels span { display: block; margin-top: 8px; font-size: 15px; }
@@ -185,6 +185,8 @@ footer .logo { color: var(--blush); }
   .hero { padding: 48px 0 80px; }
   .hero .wrap, .about, .contact, .compare { grid-template-columns: 1fr; }
   .phones { max-width: 340px; margin: 0 auto 48px; }
+  .family-reels { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+  .family-reels a { flex: 0 0 42%; scroll-snap-align: start; }
   .stats-grid { grid-template-columns: 1fr 1fr; }
   .cards, .steps, .price-grid { grid-template-columns: 1fr; }
   .portfolio { grid-template-columns: 1fr; }
