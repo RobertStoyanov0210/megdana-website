@@ -120,6 +120,7 @@ function sendConfirmation(string $name, string $business, string $email, string 
     ];
     $links = [
         'YouTube'   => 'https://www.youtube.com/@sem.stoyanovi21',
+        'Facebook'  => 'https://www.facebook.com/sem.stoyanovi21',
         'Instagram' => 'https://www.instagram.com/sem.stoyanovi21',
         'TikTok'    => 'https://www.tiktok.com/@sem.stoyanovi21',
     ];
@@ -132,12 +133,11 @@ function sendConfirmation(string $name, string $business, string $email, string 
         $text .= "{$label}: {$value}\n";
     }
     $text .= "Съобщение:\n{$safeMessage}\n\n"
-           . "Докато чакаш (и ако ти доскучае на пейката пред къщи), виж какво снимаме у дома:\n";
+           . "Докато чакаш, виж какво снимаме у дома:\n";
     foreach ($links as $label => $url) {
         $text .= "{$label}: {$url}\n";
     }
-    $text .= "\nАко се сетиш за още нещо, просто отговори на това писмо.\n\n"
-           . "Поздрави от мегдана,\nСтеф и Роб\nМегдана · гр. Червен бряг\n+359 87 648 7807\n";
+    $text .= "\nПоздрави от мегдана,\nСтеф и Роб\nМегдана · гр. Червен бряг\nСтеф: +359 87 648 7807 · Роб: +359 87 625 0111\n";
 
     $e = fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
     $rowsHtml = '';
@@ -159,11 +159,10 @@ function sendConfirmation(string $name, string $business, string $email, string 
           . '<p style="margin:0 0 8px;font-weight:bold">Ето какво ни написа:</p>'
           . '<table style="border-collapse:collapse;margin-bottom:8px">' . $rowsHtml . '</table>'
           . '<div style="background:#f3e8d5;border-radius:12px;padding:12px 16px;margin-bottom:20px;white-space:pre-line">' . $e($safeMessage) . '</div>'
-          . '<p style="margin:0 0 8px">Докато чакаш (и ако ти доскучае на пейката пред къщи), виж какво снимаме у дома:</p>'
+          . '<p style="margin:0 0 8px">Докато чакаш, виж какво снимаме у дома:</p>'
           . '<p style="margin:0 0 20px">' . implode(' &nbsp;·&nbsp; ', $linksHtml) . '</p>'
-          . '<p style="margin:0 0 20px">Ако се сетиш за още нещо, просто отговори на това писмо.</p>'
           . '<p style="margin:0">Поздрави от мегдана,<br><b>Стеф и Роб</b><br>'
-          . '<span style="color:#c76b4a">Мегдана · гр. Червен бряг · +359 87 648 7807</span></p>'
+          . '<span style="color:#c76b4a">Мегдана · гр. Червен бряг<br>Стеф: +359 87 648 7807 · Роб: +359 87 625 0111</span></p>'
           . '</div></div></body></html>';
 
     $boundary = 'megdana_' . bin2hex(random_bytes(8));
