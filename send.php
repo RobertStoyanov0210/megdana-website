@@ -20,11 +20,19 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     reply(405, false, 'Method not allowed');
 }
 
+// UTF-8 safe truncation; the server has no mbstring extension
+function cut(string $value, int $max): string {
+    if (function_exists('mb_substr')) {
+        return mb_substr($value, 0, $max, 'UTF-8');
+    }
+    return preg_match('/^.{0,' . $max . '}/us', $value, $m) ? $m[0] : substr($value, 0, $max);
+}
+
 // Plain single-line field, trimmed and length-limited (also blocks header injection)
 function field(string $name, int $max): string {
     $value = trim((string)($_POST[$name] ?? ''));
     $value = str_replace(["\r", "\n"], ' ', $value);
-    return mb_substr($value, 0, $max);
+    return cut($value, $max);
 }
 
 // Honeypot: real people never see or fill this field
@@ -41,7 +49,7 @@ $name     = field('name', 100);
 $business = field('business', 150);
 $contact  = field('contact', 150);
 $service  = field('service', 100);
-$message  = mb_substr(trim((string)($_POST['message'] ?? '')), 0, 4000);
+$message  = cut(trim((string)($_POST['message'] ?? '')), 4000);
 
 if ($name === '' || $contact === '') {
     reply(422, false, 'Missing required fields');
