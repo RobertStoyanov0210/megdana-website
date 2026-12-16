@@ -11,13 +11,18 @@ nav?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
 }));
 
 // Pricing tabs
+function showPriceTab(panelId) {
+  document.querySelectorAll('.tab').forEach(t =>
+    t.setAttribute('aria-selected', t.getAttribute('aria-controls') === panelId ? 'true' : 'false'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.hidden = p.id !== panelId);
+}
 document.querySelectorAll('.tab').forEach(tab => {
-  tab.addEventListener('click', () => {
-    document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', 'false'));
-    document.querySelectorAll('.tab-panel').forEach(p => p.hidden = true);
-    tab.setAttribute('aria-selected', 'true');
-    document.getElementById(tab.getAttribute('aria-controls')).hidden = false;
-  });
+  tab.addEventListener('click', () => showPriceTab(tab.getAttribute('aria-controls')));
+});
+
+// Service card links open the matching pricing tab before scrolling to #ceni
+document.querySelectorAll('a[data-tab]').forEach(link => {
+  link.addEventListener('click', () => showPriceTab(link.dataset.tab));
 });
 
 // Inquiry form: in the draft it opens the email client with a prefilled message.
