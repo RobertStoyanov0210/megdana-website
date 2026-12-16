@@ -94,9 +94,6 @@ h2 { font-size: clamp(28px, 3.8vw, 42px); margin-bottom: 14px; }
 .portfolio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .work { background: var(--blush); border-radius: var(--radius); overflow: hidden; border: 2px solid var(--blush); display: flex; flex-direction: column; }
 .work .thumb { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-/* Placeholder cover that links to the video when we have no still image */
-.thumb-play { background: var(--plum); color: var(--cream); display: grid !important; place-content: center; justify-items: center; gap: 8px; text-decoration: none; font-weight: 700; }
-.thumb-play svg { width: 56px; height: 56px; color: var(--clay); }
 .work-body { padding: 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .work-tag { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--clay); }
 .work h3 { font-size: 20px; }
