@@ -1,0 +1,6 @@
+# Draft site: make browsers revalidate pages and assets so updates show up right away
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|css|js|svg|webp)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
