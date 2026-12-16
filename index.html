@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=202612161008">
+  <link rel="stylesheet" href="style.css?v=202612161015">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -302,15 +302,18 @@
           <p>Имейл: <a href="mailto:yotova.stephanie@gmail.com">yotova.stephanie@gmail.com</a><br>Телефон: <a href="tel:+359876487807">+359 87 648 7807</a> (Стеф)</p>
           <img class="village-house" src="kashta.svg" alt="Илюстрация на стара българска селска къща" width="640" height="440">
         </div>
-        <form id="contact-form" action="send.php" method="post">
+        <form id="contact-form" action="send.php" method="post" novalidate>
           <!-- Honeypot for spam bots, hidden from people -->
           <label class="hp" aria-hidden="true">Уебсайт<input name="website" tabindex="-1" autocomplete="off"></label>
           <input type="hidden" name="ts" value="">
           <div class="row">
-            <label>Име<input name="name" required autocomplete="name"></label>
+            <label>Име *<input name="name" autocomplete="name" aria-describedby="err-name"><span class="field-error" id="err-name"></span></label>
             <label>Бизнес<input name="business" autocomplete="organization"></label>
           </div>
-          <label>Телефон или имейл<input name="contact" required></label>
+          <div class="row">
+            <label>Имейл *<input name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="err-email"><span class="field-error" id="err-email"></span></label>
+            <label>Телефон<input name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="err-phone"><span class="field-error" id="err-phone"></span></label>
+          </div>
           <label>Интересува ме
             <select name="service">
               <option>Създаване на съдържание</option>
@@ -319,7 +322,7 @@
               <option>Още не знам, искам съвет</option>
             </select>
           </label>
-          <label>Съобщение<textarea name="message" rows="4" placeholder="Какъв е бизнесът ти и какво искаш да постигнеш?"></textarea></label>
+          <label>Съобщение *<textarea name="message" rows="5" placeholder="Какъв е бизнесът ти и какво искаш да постигнеш? (поне 15 думи)" aria-describedby="err-message"></textarea><span class="field-hint" id="word-count">0 от 15 думи</span><span class="field-error" id="err-message"></span></label>
           <button class="btn btn-dark" type="submit">Прати <span class="selsko">хабер</span></button>
           <p class="form-status" role="status" aria-live="polite"></p>
         </form>
@@ -334,6 +337,6 @@
       <span>© <span id="year">2026</span> Мегдана · Направено <span class="selsko">на мегдана</span> в община Червен бряг</span>
     </div>
   </footer>
-  <script src="script.js?v=202612161008"></script>
+  <script src="script.js?v=202612161015"></script>
 </body>
 </html>

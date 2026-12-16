@@ -141,7 +141,7 @@ h2 { font-size: clamp(28px, 3.8vw, 42px); margin-bottom: 14px; }
 .contact { display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; }
 .contact-info p { margin-bottom: 10px; }
 form { background: var(--blush); border-radius: var(--radius); padding: 28px; display: grid; gap: 14px; }
-label { font-weight: 700; font-size: 14px; display: grid; gap: 6px; }
+label { font-weight: 700; font-size: 14px; display: grid; gap: 6px; align-content: start; }
 input, select, textarea { font: inherit; color: var(--plum); padding: 13px 14px; border: 2px solid var(--cream); border-radius: 12px; background: var(--blush); }
 input:focus, select:focus, textarea:focus { outline: none; border-color: var(--plum); }
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -201,3 +201,8 @@ footer .logo { color: var(--blush); }
 /* Contact form: hidden honeypot and status line */
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .form-status { margin-top: 12px; font-weight: 700; min-height: 1.6em; }
+.field-error { color: var(--clay); font-size: 13px; font-weight: 700; min-height: 0; }
+.field-error:empty { display: none; }
+.field-hint { font-size: 12px; font-weight: 600; opacity: .75; }
+.field-hint.done { color: var(--sage); opacity: 1; }
+[aria-invalid="true"] { border-color: var(--clay); background: var(--cream); }

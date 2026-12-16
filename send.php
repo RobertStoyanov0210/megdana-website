@@ -47,13 +47,21 @@ if ($startedAt > 0 && (time() - intdiv($startedAt, 1000)) < MIN_SECONDS_ON_PAGE)
 
 $name     = field('name', 100);
 $business = field('business', 150);
-$contact  = field('contact', 150);
+$email    = field('email', 150);
+$phone    = field('phone', 30);
 $service  = field('service', 100);
 $message  = cut(trim((string)($_POST['message'] ?? '')), 4000);
 
-if ($name === '' || $contact === '') {
-    reply(422, false, 'Missing required fields');
+// Same rules as the browser check, with field-specific errors in Bulgarian
+function fail(string $field, string $text): void {
+    http_response_code(422);
+    echo json_encode(['ok' => false, 'field' => $field, 'message' => $text], JSON_UNESCAPED_UNICODE);
+    exit;
 }
+if (strlen($name) < 2) fail('name', 'Моля, напиши името си.');
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) fail('email', 'Този имейл не изглежда правилен. Пример: ime@gmail.com');
+if ($phone !== '' && !preg_match('/^\+?[\d\s()-]{7,20}$/', $phone)) fail('phone', 'Телефонът може да съдържа само цифри, интервали и +.');
+if (preg_match_all('/[\p{L}\p{N}]+/u', $message) < 15) fail('message', 'Напиши поне 15 думи.');
 
 // Simple per-IP rate limit stored in the system temp folder
 $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
@@ -66,21 +74,23 @@ if (is_file($stamp) && (time() - (int)filemtime($stamp)) < RATE_LIMIT_SECONDS) {
 $subject = 'Запитване от сайта – ' . $name;
 $body = "Име: {$name}\n"
       . "Бизнес: {$business}\n"
-      . "Телефон/имейл: {$contact}\n"
+      . "Имейл: {$email}\n"
+      . "Телефон: " . ($phone !== '' ? $phone : '-') . "\n"
       . "Интересува се от: {$service}\n\n"
       . "Съобщение:\n{$message}\n\n"
       . "---\nИзпратено от формата на megdana.rstoyanov.com\n";
 
+// From must stay our own address: sending "from" the visitor's mailbox would fail
+// SPF/DMARC checks and land in spam. The visitor's name is shown as the sender name
+// and Reply-To points to their email, so "Reply" in Gmail goes straight to them.
+$fromName = '=?UTF-8?B?' . base64_encode($name . ' (сайт Мегдана)') . '?=';
 $headers = [
-    'From: Мегдана сайт <' . FROM_EMAIL . '>',
+    'From: ' . $fromName . ' <' . FROM_EMAIL . '>',
+    'Reply-To: ' . $email,
     'MIME-Version: 1.0',
     'Content-Type: text/plain; charset=UTF-8',
     'Content-Transfer-Encoding: 8bit',
 ];
-// Let Stef answer with one click when the visitor left an email address
-if (filter_var($contact, FILTER_VALIDATE_EMAIL)) {
-    $headers[] = 'Reply-To: ' . $contact;
-}
 
 $sent = mail(
     TO_EMAIL,
