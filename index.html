@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=202612160951">
+  <link rel="stylesheet" href="style.css?v=202612161008">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -302,7 +302,10 @@
           <p>Имейл: <a href="mailto:yotova.stephanie@gmail.com">yotova.stephanie@gmail.com</a><br>Телефон: <a href="tel:+359876487807">+359 87 648 7807</a> (Стеф)</p>
           <img class="village-house" src="kashta.svg" alt="Илюстрация на стара българска селска къща" width="640" height="440">
         </div>
-        <form id="contact-form">
+        <form id="contact-form" action="send.php" method="post">
+          <!-- Honeypot for spam bots, hidden from people -->
+          <label class="hp" aria-hidden="true">Уебсайт<input name="website" tabindex="-1" autocomplete="off"></label>
+          <input type="hidden" name="ts" value="">
           <div class="row">
             <label>Име<input name="name" required autocomplete="name"></label>
             <label>Бизнес<input name="business" autocomplete="organization"></label>
@@ -318,6 +321,7 @@
           </label>
           <label>Съобщение<textarea name="message" rows="4" placeholder="Какъв е бизнесът ти и какво искаш да постигнеш?"></textarea></label>
           <button class="btn btn-dark" type="submit">Прати <span class="selsko">хабер</span></button>
+          <p class="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
@@ -330,6 +334,6 @@
       <span>© <span id="year">2026</span> Мегдана · Направено <span class="selsko">на мегдана</span> в община Червен бряг</span>
     </div>
   </footer>
-  <script src="script.js?v=202612160942"></script>
+  <script src="script.js?v=202612161008"></script>
 </body>
 </html>

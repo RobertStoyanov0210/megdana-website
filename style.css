@@ -197,3 +197,7 @@ footer .logo { color: var(--blush); }
   .fs-hero-2, .fs-contact { display: none; }
   .fs-family { width: 64px; top: 20px; }
 }
+
+/* Contact form: hidden honeypot and status line */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-status { margin-top: 12px; font-weight: 700; min-height: 1.6em; }

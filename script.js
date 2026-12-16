@@ -25,14 +25,44 @@ document.querySelectorAll('a[data-tab]').forEach(link => {
   link.addEventListener('click', () => showPriceTab(link.dataset.tab));
 });
 
-// Inquiry form: in the draft it opens the email client with a prefilled message.
-// TODO: send through a PHP mail script on Hostline instead of mailto.
+// Inquiry form: posts to send.php, which emails the inquiry to us.
+// If the server can't send, fall back to opening the visitor's email client.
 const CONTACT_EMAIL = 'yotova.stephanie@gmail.com';
-document.getElementById('contact-form')?.addEventListener('submit', e => {
-  e.preventDefault();
-  const f = new FormData(e.target);
-  const body = `Име: ${f.get('name')}\nБизнес: ${f.get('business')}\nТелефон/имейл: ${f.get('contact')}\nИнтерес: ${f.get('service')}\n\n${f.get('message')}`;
-  location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Запитване от сайта – ' + f.get('name'))}&body=${encodeURIComponent(body)}`;
-});
+const form = document.getElementById('contact-form');
+if (form) {
+  form.elements.ts.value = Date.now();
+  const status = form.querySelector('.form-status');
+  const button = form.querySelector('button[type=submit]');
+
+  const openMailClient = f => {
+    const body = `Име: ${f.get('name')}\nБизнес: ${f.get('business')}\nТелефон/имейл: ${f.get('contact')}\nИнтерес: ${f.get('service')}\n\n${f.get('message')}`;
+    location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Запитване от сайта – ' + f.get('name'))}&body=${encodeURIComponent(body)}`;
+  };
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const data = new FormData(form);
+    button.disabled = true;
+    status.textContent = 'Изпращаме...';
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: data });
+      const json = await res.json();
+      if (res.ok && json.ok) {
+        form.reset();
+        form.elements.ts.value = Date.now();
+        status.textContent = 'Благодарим! Получихме съобщението ти и ще ти пишем скоро.';
+      } else if (res.status === 429) {
+        status.textContent = 'Изчакай минутка и опитай пак.';
+      } else {
+        throw new Error(json.message || 'send failed');
+      }
+    } catch {
+      status.textContent = 'Нещо се обърка. Отваряме имейла ти, за да ни пишеш директно.';
+      openMailClient(data);
+    } finally {
+      button.disabled = false;
+    }
+  });
+}
 
 document.getElementById('year').textContent = new Date().getFullYear();
