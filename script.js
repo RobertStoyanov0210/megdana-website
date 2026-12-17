@@ -117,4 +117,13 @@ if (form) {
   });
 }
 
+// Price info icons: tap toggles the per-video price on touch screens
+document.querySelectorAll('.info').forEach(btn => btn.addEventListener('click', e => {
+  e.stopPropagation();
+  const wasOpen = btn.classList.contains('open');
+  document.querySelectorAll('.info.open').forEach(b => b.classList.remove('open'));
+  btn.classList.toggle('open', !wasOpen);
+}));
+document.addEventListener('click', () => document.querySelectorAll('.info.open').forEach(b => b.classList.remove('open')));
+
 document.getElementById('year').textContent = new Date().getFullYear();
