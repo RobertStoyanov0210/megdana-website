@@ -134,8 +134,9 @@ h2 { font-size: clamp(28px, 3.8vw, 42px); margin-bottom: 14px; }
 .price-list { background: var(--blush); border-radius: var(--radius); border: 2px solid var(--cream); }
 .price-list li { display: flex; justify-content: space-between; gap: 16px; padding: 16px 24px; border-bottom: 2px solid var(--cream); list-style: none; }
 .price-list li:last-child { border-bottom: 0; }
-.price-list b { color: var(--clay); white-space: nowrap; }
+.price-list b { color: var(--clay); white-space: nowrap; text-align: right; }
 .note { font-size: 14px; margin-top: 16px; }
+.price-lead { margin: -8px 0 16px; }
 
 /* Contact */
 .contact { display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; }
