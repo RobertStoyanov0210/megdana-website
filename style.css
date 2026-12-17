@@ -136,7 +136,18 @@ h2 { font-size: clamp(28px, 3.8vw, 42px); margin-bottom: 14px; }
 .price-list li:last-child { border-bottom: 0; }
 .price-list b { color: var(--clay); white-space: nowrap; text-align: right; }
 .note { font-size: 14px; margin-top: 16px; }
-.price-lead { margin: -8px 0 16px; }
+.price-lead { margin: 0 0 16px; }
+.price-subtitle { font-size: 20px; margin: 8px 0 6px; }
+/* Video price table: one row per monthly package, one column per filming option */
+.price-table-wrap { overflow-x: auto; margin-bottom: 32px; border-radius: var(--radius); border: 2px solid var(--cream); }
+.price-table { width: 100%; border-collapse: collapse; background: var(--blush); }
+.price-table th, .price-table td { padding: 14px 20px; text-align: right; border-bottom: 2px solid var(--cream); white-space: nowrap; }
+.price-table thead th { background: var(--plum); color: var(--blush); font-size: 14px; }
+.price-table th[scope="row"], .price-table thead th:first-child { text-align: left; }
+.price-table td { font-family: var(--display); color: var(--plum); font-size: 18px; }
+.price-table tbody tr:last-child > * { border-bottom: 0; }
+.price-table tr.featured { background: var(--cream); }
+.price-table .badge { margin-left: 8px; background: var(--sage); color: var(--plum); font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px; vertical-align: middle; }
 
 /* Contact */
 .contact { display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; }
@@ -194,6 +205,10 @@ footer .logo { color: var(--blush); }
   section.block { padding: 64px 0; }
   .row { grid-template-columns: 1fr; }
   .price-list li { flex-direction: column; gap: 2px; }
+  .price-table th, .price-table td { padding: 10px 8px; font-size: 13px; white-space: normal; }
+  .price-table td { font-size: 14px; white-space: nowrap; }
+  .price-table thead th:first-child { width: 28%; }
+  .price-table .badge { display: block; width: max-content; margin: 4px 0 0; }
   .fs-hero-1 { width: 72px; top: 16px; right: 16px; }
   .fs-hero-2, .fs-contact { display: none; }
   .fs-family { width: 64px; top: 20px; }
