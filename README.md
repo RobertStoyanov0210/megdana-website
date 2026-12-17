@@ -2,7 +2,7 @@
 
 Статичен сайт (HTML/CSS/JS, без build стъпка) за Мегдана – creative content for local businesses.
 
-- Чернова на живо: http://megdana.rstoyanov.com
+- На живо: http://megdana.rstoyanov.com
 - Хостинг: Hostline.bg (cPanel), поддомейн на rstoyanov.com, папка `megdana.rstoyanov.com` (извън `public_html`)
 
 ## Палитра (само тези цветове)
@@ -14,7 +14,7 @@
 | Акцент (калдъръм) | `#c76b4a` |
 | Втори фон | `#f3e8d5` |
 
-## Преди публикуване
-- Махни `noindex` от `index.html` и `Disallow: /` от `robots.txt`
-- PHP скрипт за формата (сега е mailto)
-- Реални снимки, видеа и окончателни цени (виж местата с `TODO`)
+## Публикуване
+- Промените се качват в папката на поддомейна в cPanel (файловете са плоско, без подпапки).
+- При промяна на `style.css` или `script.js` смени `?v=` в `index.html`.
+- Формата праща имейли през `send.php` (PHP `mail()`).

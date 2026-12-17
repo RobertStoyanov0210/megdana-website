@@ -1,3 +1,2 @@
-# Draft: keep out of search engines until the site is ready
 User-agent: *
-Disallow: /
+Allow: /
