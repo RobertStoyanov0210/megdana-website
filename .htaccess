@@ -4,3 +4,10 @@
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>
+
+# Always serve the site over HTTPS
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>

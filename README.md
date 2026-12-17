@@ -2,7 +2,7 @@
 
 Статичен сайт (HTML/CSS/JS, без build стъпка) за Мегдана – creative content for local businesses.
 
-- На живо: http://megdana.rstoyanov.com
+- На живо: https://megdana.rstoyanov.com
 - Хостинг: Hostline.bg (cPanel), поддомейн на rstoyanov.com, папка `megdana.rstoyanov.com` (извън `public_html`)
 
 ## Палитра (само тези цветове)
